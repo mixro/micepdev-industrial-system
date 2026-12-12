@@ -18,3 +18,18 @@
     });
   }
 })();
+
+// Prototype filters
+(function () {
+  var chips = document.querySelectorAll('.chip[data-filter]');
+  var cards = document.querySelectorAll('.proto');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.getAttribute('data-filter');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      cards.forEach(function (card) {
+        card.hidden = !(f === 'all' || card.getAttribute('data-sector') === f);
+      });
+    });
+  });
+})();

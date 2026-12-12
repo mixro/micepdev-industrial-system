@@ -164,3 +164,33 @@ p { margin: 0; }
 .offer h3 { font-size: 30px; letter-spacing: -0.02em; }
 .offer ul { margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.7; color: var(--text); }
 @media (max-width: 640px) { .offer { padding: 28px; } }
+
+/* Prototypes */
+.protos { background: var(--ink-2); color: #fff; }
+.protos .eyebrow { color: #9a9aa0; }
+.protos-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: 500 14px var(--font); min-height: 44px; padding: 12px 18px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: #fff; border: 1px solid #3a3b42; transition: background .2s, color .2s, border-color .2s;
+}
+.chip:hover { border-color: #8a8b91; }
+.chip[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+.proto-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.proto[hidden] { display: none; }
+.proto-link {
+  height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  background: #17181c; border: 1px solid #26272d; border-radius: 18px; color: #fff;
+  transition: border-color .25s, transform .25s;
+}
+a.proto-link:hover { border-color: var(--orange); transform: translateY(-3px); }
+.proto-img { overflow: hidden; background: #0b0c0e; }
+.proto-img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; transition: transform .5s; }
+a.proto-link:hover .proto-img img { transform: scale(1.03); }
+.proto-body { padding: 24px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
+.proto-meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9aa0; }
+.proto h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+.proto p { font-size: 15px; line-height: 1.55; color: #b4b5bb; flex-grow: 1; }
+.proto-cta { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--orange); }
+.proto[data-status="soon"] .proto-cta { color: #8a8b91; }
+.protos-note { margin-top: 32px; font-size: 13px; color: #8a8b91; }
