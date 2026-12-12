@@ -19,9 +19,9 @@ export default function Hero() {
           </div>
           <div className="hero-divider" aria-hidden="true" />
           <h1>
-            Industrial Systems
+            Industrial Systems &amp;
             <br />
-            <span className="hero-accent">&amp; Engineering Learning</span>
+            <span className="hero-accent">Engineering Learning</span>
           </h1>
         </div>
         <div className="hero-foot">
