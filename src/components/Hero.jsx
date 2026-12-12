@@ -20,10 +20,10 @@ export default function Hero() {
           </div>
           <div className="hero-divider" aria-hidden="true" />
           <h1>
-            Industrial Systems &amp;
+            Industrial Systems<span className="amp-desktop"> &amp;</span>
             <br />
             <span className="hero-accent">
-              Engineering <RotatingWord words={["Learning", "Simulation", "Training"]} />
+              <span className="amp-mobile">&amp; </span>Engineering <RotatingWord words={["Learning", "Simulation", "Training"]} />
             </span>
           </h1>
         </div>
