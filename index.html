@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MicepDev | Industrial Systems &amp; Engineering Learning</title>
+  <meta name="description" content="Browser-based digital twins of real power grids, plants, water networks and railways. A virtual lab for engineering students and a safe simulator for industry.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="logo" href="#top" aria-label="MicepDev home">
+        <span class="mark" aria-hidden="true"><i></i><span><i></i><i></i></span></span>
+        <span class="logo-word">MicepDev</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#problem">The problem</a>
+        <a href="#solution">What we build</a>
+        <a href="#prototypes">Prototypes</a>
+        <a href="#audience">Universities &amp; industry</a>
+        <a class="btn btn-dark" href="#contact">Book a demo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="top" class="wrap hero">
+      <div class="hero-top">
+        <div class="hero-logo" role="img" aria-label="MicepDev">
+          <span class="hero-mark" aria-hidden="true"><i></i><span><i></i><i></i></span></span>
+          <span class="hero-word" aria-hidden="true">MicepDev</span>
+        </div>
+        <div class="hero-divider" aria-hidden="true"></div>
+        <div class="hero-title">
+          <div class="eyebrow accent">Digital twin platform</div>
+          <h1>Industrial Systems<br><span class="soft">&amp; Engineering Learning</span></h1>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <p>Browser-based digital twins of real power grids, plants, water networks and railways. A virtual lab for engineering students, and a safe simulator for the teams who run the real thing.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#prototypes">Explore the prototypes</a>
+          <a class="btn btn-outline" href="#problem">Why it matters</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section id="problem" class="problem">
+      <div class="wrap section">
+        <div class="eyebrow">The problem</div>
+        <h2 class="h2">Engineers learn and decide on systems they are never allowed to touch.</h2>
+        <div class="two-col">
+          <div class="panel">
+            <h3 class="panel-label">Engineering students</h3>
+            <ol class="points">
+              <li><span><b>Too little lab equipment.</b> One substation trainer shared by a whole class means most students never operate it.</span></li>
+              <li><span><b>Fear of damage.</b> Nobody may cause a fault on real gear, so faults are learned from slides.</span></li>
+              <li><span><b>Watch-only field visits.</b> Students see a plant for a day but cannot press a button.</span></li>
+              <li><span><b>Heavy software.</b> Tools like MATLAB need 8 GB of RAM, more than most student laptops have.</span></li>
+            </ol>
+          </div>
+          <div class="panel dark">
+            <h3 class="panel-label">Industry</h3>
+            <ol class="points">
+              <li><span><b>Testing is risky.</b> Trying a switching plan or a new load on live equipment can cause outages and damage.</span></li>
+              <li><span><b>Knowledge is locked in.</b> SCADA and ETAP sit with a few specialists; planning, finance and management can't see the system.</span></li>
+              <li><span><b>Operator training needs the plant.</b> New staff learn on the job, on the real system.</span></li>
+              <li><span><b>Maintenance is reactive.</b> Failures are found when they happen, not before.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section id="solution" class="wrap section">
+      <div class="eyebrow">What MicepDev builds</div>
+      <h2 class="h2">One simulation engine. <span class="accent-text">Two products.</span></h2>
+      <p class="lead">Each twin copies the real structure and components of a real system, runs on simulated data, and opens in any browser.</p>
+      <div class="two-col" style="margin-top: 48px">
+        <div class="offer">
+          <div class="eyebrow">For education</div>
+          <h3>Virtual Engineering Lab</h3>
+          <ul>
+            <li>Every student operates the system, not just watches</li>
+            <li>Cause faults on purpose and see what happens, safely</li>
+            <li>No code; runs on low-spec laptops and phones</li>
+          </ul>
+        </div>
+        <div class="offer">
+          <div class="eyebrow">For industry</div>
+          <h3>Industrial Digital Twin</h3>
+          <ul>
+            <li>Run what-if scenarios without touching real equipment</li>
+            <li>Train operators before they reach the control room</li>
+            <li>Read-only, role-based views for every department; works beside SCADA, ETAP and MATLAB</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
