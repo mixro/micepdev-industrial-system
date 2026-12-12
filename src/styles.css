@@ -189,7 +189,7 @@ p { margin: 0; }
   .hero-ctas { justify-content: center; }
 }
 @media (max-width: 640px) {
-  .hero { min-height: 780px; }
+  .hero { min-height: max(760px, 100svh); }
   .hero-logo { display: none; }
   .hero-ctas { flex-direction: column; width: 100%; }
   .globe-pin-label { font-size: 10px; }

@@ -39,10 +39,11 @@ const TZ = decode(dots.tz);
 // (anchorY), and it tilts so Tanzania lands in the lower part of the view.
 function geometry(w, h, anchorY) {
   const phone = w < 640;
-  const r = phone ? Math.max(w * 0.95, 300) : Math.max(w * 0.46, h * 0.74);
-  const rim = Math.min(Math.max(anchorY - (phone ? 10 : 36), h * 0.3), h * 0.7);
+  const r = phone ? Math.max(w * 1.2, 320) : Math.max(w * 0.46, h * 0.74);
+  // Phones: the earth rises from just below the middle of the hero.
+  const rim = phone ? Math.max(h * 0.55, anchorY + 18) : Math.min(Math.max(anchorY - 36, h * 0.3), h * 0.7);
   const cy = rim + r;
-  const target = rim + (h - rim) * (phone ? 0.55 : 0.6);
+  const target = rim + (h - rim) * (phone ? 0.5 : 0.6);
   const k = Math.min(0.99, Math.max(-0.99, (cy - target) / r));
   const viewLat = FOCUS_LAT - Math.asin(k) / RAD;
   return { r, cx: w / 2, cy, sinP: Math.sin(viewLat * RAD), cosP: Math.cos(viewLat * RAD) };
@@ -85,6 +86,11 @@ export default function Globe() {
       const t = (now - start) / 1000;
       const lon0 = (BASE_LON + (reduce ? 0 : SWAY * Math.sin((t * 2 * Math.PI) / PERIOD))) * RAD;
       const g = geometry(w, h, anchorY);
+      // Intro: the earth rises into place and fades in over the first 1.8 s.
+      const intro = reduce ? 1 : Math.min(1, t / 1.8);
+      const ease = 1 - Math.pow(1 - intro, 3);
+      g.cy += (1 - ease) * h * 0.3;
+      ctx.globalAlpha = ease;
       const { sinP, cosP } = g;
       ctx.clearRect(0, 0, w, h);
 
@@ -140,7 +146,7 @@ export default function Globe() {
         if (!el) return;
         const p = project(Math.sin(pin.lat * RAD), Math.cos(pin.lat * RAD), pin.lon * RAD, lon0, sinP, cosP, g);
         const show = p.depth > 0.15 && p.y < h - 40;
-        el.style.opacity = show ? '1' : '0';
+        el.style.opacity = show ? String(ctx.globalAlpha) : '0';
         el.style.transform = `translate(${p.x}px, ${p.y}px)`;
       });
 
