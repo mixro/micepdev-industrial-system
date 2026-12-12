@@ -19,7 +19,7 @@ export const prototypes = [
     title: 'Tanzania Grid Twin',
     description: 'National grid twin: live load flow across 400, 220 and 132 kV lines, N-1 contingency, faults and protection.',
     image: '/images/prototypes/tanzania-grid-twin.jpg',
-    url: '',
+    url: 'https://national-grid-digital-twin.micepdev.com/',
   },
   {
     id: 'industrial-scada-twin',
@@ -28,7 +28,7 @@ export const prototypes = [
     title: 'Northfield Smart Plant: Digital Twin & SCADA Simulator',
     description: 'A live industrial plant with electrical, motor, thermal and process systems, alarms and a simulation lab for SCADA training.',
     image: '/images/prototypes/industrial-scada-twin.jpg',
-    url: '',
+    url: 'https://industrial-digital-twin.micepdev.com/',
   },
   {
     id: 'gridtwin-microgrid',
