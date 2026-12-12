@@ -6,7 +6,7 @@ export default function Footer() {
     <footer id="contact" className="site-footer">
       <div className="wrap footer-top">
         <div className="footer-brand">
-          <Logo />
+          <Logo variant="white" />
           <p>Engineering simulation and intelligence. Dar es Salaam, Tanzania.</p>
         </div>
         <div className="footer-cols">

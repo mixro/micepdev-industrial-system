@@ -1,21 +1,10 @@
-// MicepDev mark: one tall bar and two stacked squares, in brand orange.
-export function Mark({ className = 'mark' }) {
-  return (
-    <span className={className} aria-hidden="true">
-      <i />
-      <span>
-        <i />
-        <i />
-      </span>
-    </span>
-  );
-}
-
-export default function Logo() {
+// Official MicepDev logo (public/images/brand/).
+// variant "dark": dark wordmark for light backgrounds; "white": for dark backgrounds.
+export default function Logo({ variant = 'dark' }) {
+  const src = variant === 'white' ? '/images/brand/micepdev-logo-white.png' : '/images/brand/micepdev-logo.png';
   return (
     <a className="logo" href="#top" aria-label="MicepDev home">
-      <Mark />
-      <span className="logo-word">MicepDev</span>
+      <img src={src} alt="MicepDev" width="144" height="28" />
     </a>
   );
 }

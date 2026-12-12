@@ -1,13 +1,8 @@
-import { Mark } from './Logo.jsx';
-
 export default function Hero() {
   return (
     <section id="top" className="wrap hero">
       <div className="hero-top">
-        <div className="hero-logo" role="img" aria-label="MicepDev">
-          <Mark className="hero-mark" />
-          <span className="hero-word" aria-hidden="true">MicepDev</span>
-        </div>
+        <img className="hero-logo" src="/images/brand/micepdev-logo.png" alt="MicepDev" width="595" height="116" />
         <div className="hero-divider" aria-hidden="true" />
         <div className="hero-title">
           <div className="eyebrow accent">Digital twin platform</div>

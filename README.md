@@ -20,7 +20,7 @@ npm run preview    # serve the build locally
 ```
 index.html                 page shell, meta tags, fonts
 netlify.toml               Netlify build, redirects and headers
-public/                    favicon, social image, prototype screenshots
+public/                    logo, icons, social image, prototype screenshots
 src/main.jsx               entry
 src/App.jsx                page sections in order
 src/components/            Header, Hero, Problem, Solution, Prototypes, ...

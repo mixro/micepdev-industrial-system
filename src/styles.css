@@ -14,7 +14,6 @@
   --radius: 20px;
   --wrap: 1240px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-logo: "Outfit", "Inter", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
@@ -69,14 +68,9 @@ p { margin: 0; }
 .btn-outline:hover { border-color: var(--ink); }
 .btn-white { background: #fff; color: var(--ink); }
 
-/* Logo mark (three orange blocks) */
-.mark { display: inline-flex; gap: 3px; height: 26px; flex: none; }
-.mark i { display: block; width: 12px; background: var(--orange); }
-.mark i:first-child { height: 100%; }
-.mark span { display: flex; flex-direction: column; gap: 2px; }
-.mark span i { height: 12px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; }
-.logo-word { font-family: var(--font-logo); font-weight: 500; font-size: 22px; letter-spacing: -0.01em; }
+/* Logo (official artwork in public/images/brand/) */
+.logo { display: inline-flex; align-items: center; }
+.logo img { height: 28px; width: auto; }
 
 /* Header */
 .site-header {
@@ -111,13 +105,7 @@ p { margin: 0; }
 /* Hero */
 .hero { padding-top: 96px; padding-bottom: 72px; }
 .hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
-.hero-logo { display: flex; align-items: center; gap: 18px; }
-.hero-mark { display: flex; gap: 7px; height: 110px; flex: none; }
-.hero-mark i { display: block; width: 51px; background: var(--orange); }
-.hero-mark i:first-child { height: 100%; }
-.hero-mark span { display: flex; flex-direction: column; gap: 8px; }
-.hero-mark span i { height: 51px; }
-.hero-word { font-family: var(--font-logo); font-weight: 500; font-size: 96px; line-height: 1; letter-spacing: -0.03em; }
+.hero-logo { display: block; height: 116px; width: auto; }
 .hero-divider { width: 1px; height: 128px; background: #d9dce1; }
 .hero-title { display: flex; flex-direction: column; gap: 12px; }
 .hero h1 { font-size: 44px; line-height: 1.04; font-weight: 700; letter-spacing: -0.035em; }
@@ -130,12 +118,7 @@ p { margin: 0; }
 @media (max-width: 640px) {
   .hero { padding-top: 56px; padding-bottom: 48px; }
   .hero-top { gap: 28px; }
-  .hero-mark { height: 64px; gap: 4px; }
-  .hero-mark i { width: 30px; }
-  .hero-mark span { gap: 4px; }
-  .hero-mark span i { height: 30px; }
-  .hero-logo { gap: 12px; }
-  .hero-word { font-size: 56px; }
+  .hero-logo { height: 64px; }
   .hero h1 { font-size: 34px; }
   .hero-bottom { margin-top: 36px; }
   .hero-bottom p { font-size: 18px; }
