@@ -185,7 +185,7 @@ p { margin: 0; }
   .hero-logo { height: 42px; }
   .hero-divider { display: none; }
   .hero h1 { text-align: center; }
-  .hero-foot { margin-top: 18px; gap: 24px; flex-direction: column; text-align: center; }
+  .hero-foot { margin-top: 48px; gap: 84px; flex-direction: column; text-align: center; }
   .hero-ctas { justify-content: center; }
 }
 @media (max-width: 640px) {
