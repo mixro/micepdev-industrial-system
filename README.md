@@ -26,6 +26,8 @@ src/App.jsx                page sections in order
 src/components/            Header, Hero, Problem, Solution, Prototypes, ...
 src/data/prototypes.js     the prototype list (titles, images, links)
 src/data/site.js           contact details
+src/data/landDots.json     dotted world map for the hero globe
+scripts/                   generate-land-dots.mjs rebuilds landDots.json
 src/styles.css             all styles
 ```
 

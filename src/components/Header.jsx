@@ -15,7 +15,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <nav className="wrap nav" aria-label="Main">
-        <Logo />
+        <Logo variant="white" />
         <button
           className="nav-toggle"
           type="button"

@@ -1,6 +1,5 @@
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
-import HeroStrip from './components/HeroStrip.jsx';
 import Problem from './components/Problem.jsx';
 import Solution from './components/Solution.jsx';
 import Prototypes from './components/Prototypes.jsx';
@@ -15,7 +14,6 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
-        <HeroStrip />
         <Problem />
         <Solution />
         <Prototypes />
