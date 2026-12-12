@@ -37,13 +37,13 @@ const TZ = decode(dots.tz);
 
 // Size the globe to the hero. On desktop its rim sits just under the
 // description (anchorY), so the buttons rest on the globe; on phones it
-// starts under the buttons (phoneAnchorY). It tilts so Tanzania lands in
+// also starts under the description. It tilts so Tanzania lands in
 // the lower part of the view.
 function geometry(w, h, anchorY, phoneAnchorY) {
   const phone = w < 640;
   const r = phone ? Math.max(w * 1.2, 320) : Math.max(w * 0.46, h * 0.74);
   // Phones: the earth rises from just below the middle of the hero.
-  const rim = phone ? Math.max(h * 0.55, phoneAnchorY + 18) : Math.min(Math.max(anchorY + 28, h * 0.3), h * 0.75);
+  const rim = phone ? Math.max(anchorY + 18, h * 0.3) : Math.min(Math.max(anchorY + 28, h * 0.3), h * 0.75);
   const cy = rim + r;
   const target = rim + (h - rim) * (phone ? 0.5 : 0.6);
   const k = Math.min(0.99, Math.max(-0.99, (cy - target) / r));
