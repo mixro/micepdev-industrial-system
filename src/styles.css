@@ -138,7 +138,7 @@ p { margin: 0; }
 .globe-pin-label b { font-weight: 500; color: #fff; }
 .hero-inner { position: relative; padding-top: 64px; }
 .hero-inner::before { content: ""; position: absolute; z-index: -1; inset: -40px -10%; background: radial-gradient(closest-side, rgba(4, 9, 13, 0.7), transparent); pointer-events: none; }
-.hero-row { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+.hero-row { display: flex; align-items: center; justify-content: center; gap: 48px; }
 .hero-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
 .hero-logo { height: 64px; width: auto; }
 .hero-chip {
@@ -147,11 +147,11 @@ p { margin: 0; }
   font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #a5f3fc;
 }
 .hero-chip svg { width: 15px; height: 15px; }
-.hero-divider { align-self: stretch; width: 1px; background: linear-gradient(to bottom, transparent, rgba(103, 232, 249, 0.35), transparent); }
-.hero h1 { font-size: clamp(36px, 4.2vw, 58px); line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; text-align: right; }
+.hero-divider { align-self: stretch; min-height: 110px; width: 1px; background: linear-gradient(to bottom, transparent, rgba(103, 232, 249, 0.35), transparent); }
+.hero h1 { font-size: clamp(36px, 4.2vw, 58px); line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; text-align: left; }
 .hero-accent { color: var(--cyan); }
-.hero-foot { margin-top: 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
-.hero-sub { max-width: 540px; font-size: 17px; line-height: 1.55; color: #b9c6cd; }
+.hero-foot { margin-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.hero-sub { max-width: 620px; font-size: 17px; line-height: 1.55; color: #b9c6cd; }
 .btn-glass { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.22); color: #fff; }
 .btn-glass:hover { background: rgba(255,255,255,0.12); }
 .hero-card {

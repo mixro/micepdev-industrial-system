@@ -180,10 +180,6 @@ export default function Globe() {
       {PINS.map((pin) => (
         <div key={pin.id} className="globe-pin" ref={(el) => { pinRefs.current[pin.id] = el; }}>
           <span className="globe-pin-ping" />
-          <span className="globe-pin-label">
-            <b>{pin.label}</b>
-            <span>{pin.sub}</span>
-          </span>
         </div>
       ))}
     </div>
