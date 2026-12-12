@@ -8,6 +8,7 @@ import ProblemPage from './pages/ProblemPage.jsx';
 import WhatWeBuildPage from './pages/WhatWeBuildPage.jsx';
 import PrototypesPage from './pages/PrototypesPage.jsx';
 import AudiencePage from './pages/AudiencePage.jsx';
+import BookDemoPage from './pages/BookDemoPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 // Scroll to the top on page change (keeps #anchors working).
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="/what-we-build" element={<WhatWeBuildPage />} />
           <Route path="/prototypes" element={<PrototypesPage />} />
           <Route path="/universities-and-industry" element={<AudiencePage />} />
+          <Route path="/book-demo" element={<BookDemoPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

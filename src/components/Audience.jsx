@@ -1,6 +1,4 @@
-import { contact } from '../data/site.js';
-
-const mail = (subject) => `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
+import { Link } from 'react-router-dom';
 
 export default function Audience() {
   return (
@@ -9,12 +7,12 @@ export default function Audience() {
         <div className="cta-card">
           <h2>For universities</h2>
           <p>Pilot a virtual lab with one course. We set it up around your syllabus.</p>
-          <a className="btn btn-dark" href={mail('Virtual lab pilot')}>Request a lab pilot</a>
+          <Link className="btn btn-dark" to="/book-demo?type=university">Request a lab pilot</Link>
         </div>
         <div className="cta-card orange">
           <h2>For industry</h2>
           <p>A read-only twin of one substation, feeder or line, built on your layout.</p>
-          <a className="btn btn-white" href={mail('Industrial digital twin pilot')}>Talk to us about a pilot</a>
+          <Link className="btn btn-white" to="/book-demo?type=industry">Talk to us about a pilot</Link>
         </div>
       </div>
     </section>

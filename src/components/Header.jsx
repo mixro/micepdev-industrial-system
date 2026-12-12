@@ -27,7 +27,7 @@ export default function Header() {
           {pages.map((p) => (
             <NavLink key={p.path} to={p.path} onClick={close}>{p.label}</NavLink>
           ))}
-          <Link className="btn btn-dark" to="/universities-and-industry" onClick={close}>Book a demo</Link>
+          <Link className="btn btn-dark" to="/book-demo" onClick={close}>Book a demo</Link>
         </div>
       </nav>
     </header>
