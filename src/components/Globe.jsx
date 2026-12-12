@@ -39,8 +39,9 @@ const TZ = decode(dots.tz);
 // description (anchorY), so the buttons rest on the globe; on phones it
 // also starts under the description. It tilts so Tanzania lands in
 // the lower part of the view.
-function geometry(w, h, anchorY, phoneAnchorY) {
+function geometry(w, h, anchorY, phoneAnchorY, layout) {
   const phone = w < 640;
+  if (layout === 'side') return sideGeometry(w, h, phone);
   const r = phone ? Math.max(w * 1.2, 320) : Math.max(w * 0.46, h * 0.74);
   // Phones: the earth rises from just below the middle of the hero.
   const rim = phone ? Math.max(anchorY + 18, h * 0.3) : Math.min(Math.max(anchorY + 28, h * 0.3), h * 0.75);
@@ -62,7 +63,18 @@ function project(sinLat, cosLat, lon, lon0, sinP, cosP, g) {
   };
 }
 
-export default function Globe() {
+// Inner page title bands: a large globe rising on the right, behind the text.
+function sideGeometry(w, h, phone) {
+  const r = phone ? Math.max(w * 0.9, h * 0.8) : Math.max(h * 1.05, w * 0.3);
+  const rim = h * (phone ? 0.42 : 0.3);
+  const cy = rim + r;
+  const target = rim + (h - rim) * 0.55;
+  const k = Math.min(0.99, Math.max(-0.99, (cy - target) / r));
+  const viewLat = FOCUS_LAT - Math.asin(k) / RAD;
+  return { r, cx: w * (phone ? 0.78 : 0.76), cy, sinP: Math.sin(viewLat * RAD), cosP: Math.cos(viewLat * RAD) };
+}
+
+export default function Globe({ layout = 'hero' }) {
   const canvasRef = useRef(null);
   const pinRefs = useRef({});
 
@@ -90,7 +102,7 @@ export default function Globe() {
     function draw(now) {
       const t = (now - start) / 1000;
       const lon0 = (BASE_LON + (reduce ? 0 : SWAY * Math.sin((t * 2 * Math.PI) / PERIOD))) * RAD;
-      const g = geometry(w, h, anchorY, phoneAnchorY);
+      const g = geometry(w, h, anchorY, phoneAnchorY, layout);
       // Intro: the earth rises into place and fades in over the first 1.8 s.
       const intro = reduce ? 1 : Math.min(1, t / 1.8);
       const ease = 1 - Math.pow(1 - intro, 3);
@@ -184,10 +196,10 @@ export default function Globe() {
       io.disconnect();
       document.removeEventListener('visibilitychange', onVis);
     };
-  }, []);
+  }, [layout]);
 
   return (
-    <div className="globe" aria-hidden="true">
+    <div className={`globe globe--${layout}`} aria-hidden="true">
       <canvas ref={canvasRef} className="globe-canvas" />
       {PINS.map((pin) => (
         <div key={pin.id} className="globe-pin" ref={(el) => { pinRefs.current[pin.id] = el; }}>
