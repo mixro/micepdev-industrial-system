@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Globe from './Globe.jsx';
+import RotatingWord from './RotatingWord.jsx';
 
 export default function Hero() {
   return (
@@ -21,7 +22,9 @@ export default function Hero() {
           <h1>
             Industrial Systems &amp;
             <br />
-            <span className="hero-accent">Engineering Learning</span>
+            <span className="hero-accent">
+              Engineering <RotatingWord words={["Learning", "Simulation", "Training"]} />
+            </span>
           </h1>
         </div>
         <div className="hero-foot">

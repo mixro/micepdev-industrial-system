@@ -317,3 +317,19 @@ a.proto-link:hover .proto-img img { transform: scale(1.03); }
 .overview-go { position: absolute; left: 28px; bottom: 22px; font-size: 20px; color: var(--orange); }
 .page-head + .protos > .section { padding-top: 40px; }
 .protos { border-top: 1px solid rgba(103, 232, 249, 0.08); }
+
+/* Rotating last word in the hero headline */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.rotator { position: relative; display: inline-block; vertical-align: top; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.rotator-sizer { visibility: hidden; }
+.rotator-word {
+  position: absolute; left: 0; top: 0; opacity: 0; transform: translateY(100%);
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1), opacity .5s ease, filter .7s ease;
+  filter: blur(4px); white-space: nowrap;
+}
+.rotator-word.is-in { opacity: 1; transform: translateY(0); filter: blur(0); }
+.rotator-word.is-out { opacity: 0; transform: translateY(-100%); filter: blur(4px); }
+@media (prefers-reduced-motion: reduce) {
+  .rotator-word { transition: none; }
+}
+@media (max-width: 900px) { .rotator-word { left: 50%; transform: translate(-50%, 100%); } .rotator-word.is-in { transform: translate(-50%, 0); } .rotator-word.is-out { transform: translate(-50%, -100%); } }
