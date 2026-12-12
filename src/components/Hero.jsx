@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <section id="top" className="hero">
       <Globe />
-      <div className="wrap hero-inner" data-globe-anchor>
+      <div className="wrap hero-inner" data-globe-anchor-phone>
         <div className="hero-row">
           <div className="hero-brand">
             <img className="hero-logo" src="/images/brand/micepdev-logo-white.png" alt="MicepDev" width="328" height="64" />
@@ -25,7 +25,7 @@ export default function Hero() {
           </h1>
         </div>
         <div className="hero-foot">
-          <p className="hero-sub">
+          <p className="hero-sub" data-globe-anchor>
             Live digital twins of real power, water, rail and industrial systems. A virtual lab for students. A safe
             simulator for industry.
           </p>

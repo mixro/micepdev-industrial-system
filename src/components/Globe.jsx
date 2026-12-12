@@ -35,13 +35,15 @@ for (const [lat, lonStep, runs] of dots.rows) {
 const LAND = decode(landList);
 const TZ = decode(dots.tz);
 
-// Size the globe to the hero. Its rim sits just under the hero text
-// (anchorY), and it tilts so Tanzania lands in the lower part of the view.
-function geometry(w, h, anchorY) {
+// Size the globe to the hero. On desktop its rim sits just under the
+// description (anchorY), so the buttons rest on the globe; on phones it
+// starts under the buttons (phoneAnchorY). It tilts so Tanzania lands in
+// the lower part of the view.
+function geometry(w, h, anchorY, phoneAnchorY) {
   const phone = w < 640;
   const r = phone ? Math.max(w * 1.2, 320) : Math.max(w * 0.46, h * 0.74);
   // Phones: the earth rises from just below the middle of the hero.
-  const rim = phone ? Math.max(h * 0.55, anchorY + 18) : Math.min(Math.max(anchorY - 36, h * 0.3), h * 0.7);
+  const rim = phone ? Math.max(h * 0.55, phoneAnchorY + 18) : Math.min(Math.max(anchorY + 28, h * 0.3), h * 0.75);
   const cy = rim + r;
   const target = rim + (h - rim) * (phone ? 0.5 : 0.6);
   const k = Math.min(0.99, Math.max(-0.99, (cy - target) / r));
@@ -68,8 +70,10 @@ export default function Globe() {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w = 0, h = 0, dpr = 1, raf = 0, visible = true, anchorY = 0;
-    const anchor = canvas.closest('section')?.querySelector('[data-globe-anchor]');
+    let w = 0, h = 0, dpr = 1, raf = 0, visible = true, anchorY = 0, phoneAnchorY = 0;
+    const section = canvas.closest('section');
+    const anchor = section?.querySelector('[data-globe-anchor]');
+    const phoneAnchor = section?.querySelector('[data-globe-anchor-phone]');
     const start = performance.now();
 
     function resize() {
@@ -77,6 +81,7 @@ export default function Globe() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = rect.width; h = rect.height;
       anchorY = anchor ? anchor.getBoundingClientRect().bottom - rect.top : h * 0.45;
+      phoneAnchorY = phoneAnchor ? phoneAnchor.getBoundingClientRect().bottom - rect.top : anchorY;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -85,7 +90,7 @@ export default function Globe() {
     function draw(now) {
       const t = (now - start) / 1000;
       const lon0 = (BASE_LON + (reduce ? 0 : SWAY * Math.sin((t * 2 * Math.PI) / PERIOD))) * RAD;
-      const g = geometry(w, h, anchorY);
+      const g = geometry(w, h, anchorY, phoneAnchorY);
       // Intro: the earth rises into place and fades in over the first 1.8 s.
       const intro = reduce ? 1 : Math.min(1, t / 1.8);
       const ease = 1 - Math.pow(1 - intro, 3);
@@ -159,6 +164,7 @@ export default function Globe() {
     const ro = new ResizeObserver(() => { resize(); if (reduce) draw(performance.now()); });
     ro.observe(canvas);
     if (anchor) ro.observe(anchor);
+    if (phoneAnchor) ro.observe(phoneAnchor);
     const io = new IntersectionObserver(([e]) => {
       const was = visible;
       visible = e.isIntersecting && !document.hidden;
