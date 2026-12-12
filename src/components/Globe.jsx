@@ -35,13 +35,14 @@ for (const [lat, lonStep, runs] of dots.rows) {
 const LAND = decode(landList);
 const TZ = decode(dots.tz);
 
-// Size the globe to the hero, then tilt it so Tanzania sits at a fixed
-// height on screen, whatever the window shape.
-function geometry(w, h) {
+// Size the globe to the hero. Its rim sits just under the hero text
+// (anchorY), and it tilts so Tanzania lands in the lower part of the view.
+function geometry(w, h, anchorY) {
   const phone = w < 640;
-  const r = phone ? Math.max(w * 0.95, h * 0.5) : Math.max(w * 0.46, h * 0.74);
-  const cy = h * (phone ? 0.56 : 0.45) + r;
-  const target = h * (phone ? 0.74 : 0.7);
+  const r = phone ? Math.max(w * 0.95, 300) : Math.max(w * 0.46, h * 0.74);
+  const rim = Math.min(Math.max(anchorY - (phone ? 10 : 36), h * 0.3), h * 0.7);
+  const cy = rim + r;
+  const target = rim + (h - rim) * (phone ? 0.55 : 0.6);
   const k = Math.min(0.99, Math.max(-0.99, (cy - target) / r));
   const viewLat = FOCUS_LAT - Math.asin(k) / RAD;
   return { r, cx: w / 2, cy, sinP: Math.sin(viewLat * RAD), cosP: Math.cos(viewLat * RAD) };
@@ -66,13 +67,15 @@ export default function Globe() {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w = 0, h = 0, dpr = 1, raf = 0, visible = true;
+    let w = 0, h = 0, dpr = 1, raf = 0, visible = true, anchorY = 0;
+    const anchor = canvas.closest('section')?.querySelector('[data-globe-anchor]');
     const start = performance.now();
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = rect.width; h = rect.height;
+      anchorY = anchor ? anchor.getBoundingClientRect().bottom - rect.top : h * 0.45;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -81,7 +84,7 @@ export default function Globe() {
     function draw(now) {
       const t = (now - start) / 1000;
       const lon0 = (BASE_LON + (reduce ? 0 : SWAY * Math.sin((t * 2 * Math.PI) / PERIOD))) * RAD;
-      const g = geometry(w, h);
+      const g = geometry(w, h, anchorY);
       const { sinP, cosP } = g;
       ctx.clearRect(0, 0, w, h);
 
@@ -149,6 +152,7 @@ export default function Globe() {
 
     const ro = new ResizeObserver(() => { resize(); if (reduce) draw(performance.now()); });
     ro.observe(canvas);
+    if (anchor) ro.observe(anchor);
     const io = new IntersectionObserver(([e]) => {
       const was = visible;
       visible = e.isIntersecting && !document.hidden;

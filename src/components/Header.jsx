@@ -1,12 +1,7 @@
 import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import Logo from './Logo.jsx';
-
-const links = [
-  { href: '#problem', label: 'The problem' },
-  { href: '#solution', label: 'What we build' },
-  { href: '#prototypes', label: 'Prototypes' },
-  { href: '#audience', label: 'Universities & industry' },
-];
+import { pages } from '../routes.js';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -29,10 +24,10 @@ export default function Header() {
           </svg>
         </button>
         <div className={`nav-links${open ? ' open' : ''}`} id="nav-links">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={close}>{l.label}</a>
+          {pages.map((p) => (
+            <NavLink key={p.path} to={p.path} onClick={close}>{p.label}</NavLink>
           ))}
-          <a className="btn btn-dark" href="#contact" onClick={close}>Book a demo</a>
+          <Link className="btn btn-dark" to="/universities-and-industry" onClick={close}>Book a demo</Link>
         </div>
       </nav>
     </header>

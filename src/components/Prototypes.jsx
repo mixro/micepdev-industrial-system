@@ -40,13 +40,10 @@ export default function Prototypes() {
   const shown = filter === 'all' ? prototypes : prototypes.filter((p) => p.sector === filter);
 
   return (
-    <section id="prototypes" className="protos">
+    <section className="protos">
       <div className="wrap section">
         <div className="protos-head">
-          <div>
-            <div className="eyebrow">Prototypes</div>
-            <h2 className="h2">Open a twin and try it.</h2>
-          </div>
+          <p className="protos-count">{shown.length} of {prototypes.length} twins</p>
           <div className="chips" role="group" aria-label="Filter prototypes by sector">
             {sectors.map((s) => (
               <button

@@ -4,7 +4,7 @@ const mail = (subject) => `mailto:${contact.email}?subject=${encodeURIComponent(
 
 export default function Audience() {
   return (
-    <section id="audience" className="wrap audience" aria-label="Universities and industry">
+    <section className="wrap section audience" aria-label="Universities and industry">
       <div className="two-col audience-grid">
         <div className="cta-card">
           <h2>For universities</h2>

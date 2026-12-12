@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import Logo from './Logo.jsx';
+import { pages } from '../routes.js';
 import { contact } from '../data/site.js';
 
 export default function Footer() {
@@ -12,9 +14,7 @@ export default function Footer() {
         <div className="footer-cols">
           <div>
             <h2 className="footer-h">Explore</h2>
-            <a href="#prototypes">Prototypes</a>
-            <a href="#problem">The problem</a>
-            <a href="#solution">What we build</a>
+            {pages.map((p) => <Link key={p.path} to={p.path}>{p.label}</Link>)}
           </div>
           <div>
             <h2 className="footer-h">Contact</h2>

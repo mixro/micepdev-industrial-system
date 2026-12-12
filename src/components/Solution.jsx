@@ -21,16 +21,8 @@ const offers = [
 
 export default function Solution() {
   return (
-    <section id="solution" className="wrap section">
-      <div className="eyebrow">What MicepDev builds</div>
-      <h2 className="h2">
-        One simulation engine. <span className="accent-text">Two products.</span>
-      </h2>
-      <p className="lead">
-        Each twin copies the real structure and components of a real system, runs on simulated data, and opens in any
-        browser.
-      </p>
-      <div className="two-col offers">
+    <section className="wrap section">
+      <div className="two-col flush">
         {offers.map((o) => (
           <div className="offer" key={o.title}>
             <div className="eyebrow">{o.tag}</div>

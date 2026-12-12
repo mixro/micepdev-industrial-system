@@ -6,7 +6,7 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="wrap section how" aria-labelledby="how-title">
+    <section className="wrap section how how-flush" aria-labelledby="how-title">
       <h2 id="how-title" className="eyebrow">How a twin is made</h2>
       <div className="steps">
         {steps.map(([title, text], i) => (

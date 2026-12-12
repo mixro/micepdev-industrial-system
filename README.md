@@ -22,14 +22,28 @@ index.html                 page shell, meta tags, fonts
 netlify.toml               Netlify build, redirects and headers
 public/                    logo, icons, social image, prototype screenshots
 src/main.jsx               entry
-src/App.jsx                page sections in order
-src/components/            Header, Hero, Problem, Solution, Prototypes, ...
+src/App.jsx                routes
+src/routes.js              page list used by the menu and footer
+src/pages/                 Home, The problem, What we build, Prototypes, Universities & industry
+src/components/            Header, Hero, Globe, Problem, Solution, Prototypes, ...
 src/data/prototypes.js     the prototype list (titles, images, links)
 src/data/site.js           contact details
 src/data/landDots.json     dotted world map for the hero globe
 scripts/                   generate-land-dots.mjs rebuilds landDots.json
 src/styles.css             all styles
 ```
+
+## Pages
+
+| Path | Page |
+|---|---|
+| `/` | Home: hero with the animated globe, links to every page |
+| `/the-problem` | The problem |
+| `/what-we-build` | What we build, and how a twin is made |
+| `/prototypes` | Prototype gallery |
+| `/universities-and-industry` | Pilots for universities and industry |
+
+`netlify.toml` sends every path to `index.html`, so each page works when opened or refreshed directly.
 
 ## Adding or updating a prototype link
 

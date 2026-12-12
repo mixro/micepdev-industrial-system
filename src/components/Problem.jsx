@@ -26,11 +26,9 @@ function Points({ items }) {
 
 export default function Problem() {
   return (
-    <section id="problem" className="problem">
+    <section className="problem">
       <div className="wrap section">
-        <div className="eyebrow">The problem</div>
-        <h2 className="h2">Engineers learn and decide on systems they are never allowed to touch.</h2>
-        <div className="two-col">
+        <div className="two-col flush">
           <div className="panel">
             <h3 className="panel-label">Engineering students</h3>
             <Points items={students} />
