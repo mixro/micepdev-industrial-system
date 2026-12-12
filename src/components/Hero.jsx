@@ -15,7 +15,7 @@ export default function Hero() {
                 <circle cx="12" cy="12" r="9" />
                 <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
               </svg>
-              Digital twin platforms
+              Digital twin engineering company
             </div>
           </div>
           <div className="hero-divider" aria-hidden="true" />
@@ -39,7 +39,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <aside className="hero-card" aria-label="Platform summary">
+      <aside className="hero-card" aria-label="Prototype summary">
         <div className="hero-card-top"><span>Prototypes</span><span className="live">● Live</span></div>
         <div className="hero-card-big">8 digital twins</div>
         <p>Power grids, water, rail, industry, hospitals and robotics. Each one opens in a browser.</p>

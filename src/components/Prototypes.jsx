@@ -35,13 +35,19 @@ function Card({ p }) {
   );
 }
 
-export default function Prototypes() {
+export default function Prototypes({ withHeading = false }) {
   const [filter, setFilter] = useState('all');
   const shown = filter === 'all' ? prototypes : prototypes.filter((p) => p.sector === filter);
 
   return (
     <section className="protos">
       <div className="wrap section">
+        {withHeading && (
+          <div className="protos-title">
+            <div className="eyebrow">Prototypes</div>
+            <h2 className="h2">Open a twin and try it.</h2>
+          </div>
+        )}
         <div className="protos-head">
           <p className="protos-count">{shown.length} of {prototypes.length} twins</p>
           <div className="chips" role="group" aria-label="Filter prototypes by sector">

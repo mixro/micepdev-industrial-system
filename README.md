@@ -1,6 +1,6 @@
 # MicepDev — Industrial Systems & Engineering Learning
 
-The public website for MicepDev's digital twin platform. It explains the problem engineering students and industry face, what MicepDev builds, and links visitors to each live prototype.
+The public website for MicepDev, the engineering technology company that builds digital twin platforms. It explains the problem engineering students and industry face, what MicepDev builds, and links visitors to each live prototype.
 
 Built with **React + Vite**, deployed on **Netlify**.
 

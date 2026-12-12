@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero.jsx';
+import Prototypes from '../components/Prototypes.jsx';
 
 const overview = [
   { to: '/the-problem', n: '01', title: 'The problem', text: 'Why students and engineers rarely get to touch the systems they learn and run.' },
@@ -29,6 +30,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <Prototypes withHeading />
     </>
   );
 }
