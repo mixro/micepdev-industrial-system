@@ -55,7 +55,7 @@ export const prototypes = [
     title: 'Tanzania SGR Integrated Digital Twin',
     description: 'Railway operations and engineering simulator: trains, traction power, signalling and the Dar es Salaam to Dodoma corridor.',
     image: '/images/prototypes/sgr-twin.jpg',
-    url: '',
+    url: 'https://sgr-digital-twin.micepdev.com/',
   },
   {
     id: 'smart-city-twin',
@@ -64,7 +64,7 @@ export const prototypes = [
     title: 'Smart City Infrastructure Twin',
     description: 'City-wide view of power, water, drainage and transport on one live map.',
     image: '/images/prototypes/smart-city-twin.jpg',
-    url: '',
+    url: 'https://smart-city-digital-twin.micepdev.com/',
   },
   {
     id: 'hospital-twin',
@@ -82,6 +82,6 @@ export const prototypes = [
     title: 'Robotic Arm Digital Twin',
     description: 'Browser workstation for a six-axis robot: jog joints, teach points and run pick-and-place programs.',
     image: '/images/prototypes/robotic-arm-twin.jpg',
-    url: '',
+    url: 'https://robotic-arm-twin.micepdev.com/',
   },
 ];
