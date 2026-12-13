@@ -18,11 +18,15 @@ const PINS = [
 // Decode the run-length land rows into typed arrays once.
 function decode(list) {
   const n = list.length;
-  const out = { n, sinLat: new Float32Array(n), cosLat: new Float32Array(n), lon: new Float32Array(n) };
+  const out = {
+    n, sinLat: new Float32Array(n), cosLat: new Float32Array(n),
+    sinLon: new Float32Array(n), cosLon: new Float32Array(n),
+  };
   list.forEach(([lat, lon], i) => {
     out.sinLat[i] = Math.sin(lat * RAD);
     out.cosLat[i] = Math.cos(lat * RAD);
-    out.lon[i] = lon * RAD;
+    out.sinLon[i] = Math.sin(lon * RAD);
+    out.cosLon[i] = Math.cos(lon * RAD);
   });
   return out;
 }
@@ -34,6 +38,11 @@ for (const [lat, lonStep, runs] of dots.rows) {
 }
 const LAND = decode(landList);
 const TZ = decode(dots.tz);
+
+// Dots are grouped into a few brightness levels so each level is drawn
+// with one fill call instead of one call per dot (much faster on phones).
+const LEVELS = 10;
+const buckets = Array.from({ length: LEVELS }, () => ({ xy: new Float32Array(LAND.n * 3), n: 0 }));
 
 // Size the globe to the hero. On desktop its rim sits just under the
 // description (anchorY), so the buttons rest on the globe; on phones it
@@ -82,7 +91,7 @@ export default function Globe({ layout = 'hero' }) {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w = 0, h = 0, dpr = 1, raf = 0, visible = true, anchorY = 0, phoneAnchorY = 0;
+    let w = 0, h = 0, dpr = 0, raf = 0, visible = true, anchorY = 0, phoneAnchorY = 0;
     const section = canvas.closest('section');
     const anchor = section?.querySelector('[data-globe-anchor]');
     const phoneAnchor = section?.querySelector('[data-globe-anchor-phone]');
@@ -90,16 +99,28 @@ export default function Globe({ layout = 'hero' }) {
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = rect.width; h = rect.height;
-      anchorY = anchor ? anchor.getBoundingClientRect().bottom - rect.top : h * 0.45;
+      // Phones: 1.5x is sharp enough for small dots and halves the pixels to fill.
+      const nextDpr = Math.min(window.devicePixelRatio || 1, rect.width < 640 ? 1.5 : 2);
+      anchorY = anchor ? anchor.getBoundingClientRect().bottom - rect.top : rect.height * 0.45;
       phoneAnchorY = phoneAnchor ? phoneAnchor.getBoundingClientRect().bottom - rect.top : anchorY;
+      // Only reset the canvas when its size really changed (resetting clears it
+      // and caused flicker when the phone's address bar moved).
+      if (Math.abs(rect.width - w) < 1 && Math.abs(rect.height - h) < 1 && nextDpr === dpr) return;
+      dpr = nextDpr; w = rect.width; h = rect.height;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    let lastDraw = -1e9;
     function draw(now) {
+      // Phones: draw at a steady ~30 fps. The globe moves slowly, so this looks
+      // just as smooth and leaves the phone headroom for scrolling.
+      if (w < 640 && !reduce && now - lastDraw < 30) {
+        raf = visible ? requestAnimationFrame(draw) : 0;
+        return;
+      }
+      lastDraw = now;
       const t = (now - start) / 1000;
       const lon0 = (BASE_LON + (reduce ? 0 : SWAY * Math.sin((t * 2 * Math.PI) / PERIOD))) * RAD;
       const g = geometry(w, h, anchorY, phoneAnchorY, layout);
@@ -135,27 +156,41 @@ export default function Globe({ layout = 'hero' }) {
       const spacing = g.r * dots.step * RAD;
       const size = Math.max(1.4, spacing * 0.42);
       const pulse = reduce ? 1 : 0.7 + 0.3 * Math.sin(t * 2.6);
-      const drawSet = (set, tz) => {
+      const sinL0 = Math.sin(lon0), cosL0 = Math.cos(lon0);
+      buckets.forEach((b) => { b.n = 0; });
+      const tzPath = new Path2D();
+      const collect = (set, tz) => {
+        const { sinLat, cosLat, sinLon, cosLon } = set;
         for (let i = 0; i < set.n; i++) {
-          const d = set.lon[i] - lon0;
-          const cosD = Math.cos(d);
-          const depth = sinP * set.sinLat[i] + cosP * set.cosLat[i] * cosD;
+          // cos/sin of (lon - lon0) from precomputed values: no trig per dot
+          const cosD = cosLon[i] * cosL0 + sinLon[i] * sinL0;
+          const depth = sinP * sinLat[i] + cosP * cosLat[i] * cosD;
           if (depth <= 0.03) continue;
-          const y = g.cy - g.r * (cosP * set.sinLat[i] - sinP * set.cosLat[i] * cosD);
+          const y = g.cy - g.r * (cosP * sinLat[i] - sinP * cosLat[i] * cosD);
           if (y < -4 || y > h + 4) continue;
-          const x = g.cx + g.r * set.cosLat[i] * Math.sin(d);
+          const sinD = sinLon[i] * cosL0 - cosLon[i] * sinL0;
+          const x = g.cx + g.r * cosLat[i] * sinD;
           const s = size * (0.45 + 0.55 * depth);
           if (tz) {
-            ctx.fillStyle = `rgba(240, 84, 39, ${0.55 + 0.45 * pulse})`;
-            ctx.fillRect(x - s * 0.6, y - s * 0.6, s * 1.2, s * 1.2);
+            tzPath.rect(x - s * 0.6, y - s * 0.6, s * 1.2, s * 1.2);
           } else {
-            ctx.fillStyle = `rgba(56, 214, 240, ${0.1 + 0.75 * depth * depth})`;
-            ctx.fillRect(x - s / 2, y - s / 2, s, s);
+            const b = buckets[Math.min(LEVELS - 1, (depth * LEVELS) | 0)];
+            b.xy[b.n++] = x - s / 2; b.xy[b.n++] = y - s / 2; b.xy[b.n++] = s;
           }
         }
       };
-      drawSet(LAND, false);
-      drawSet(TZ, true);
+      collect(LAND, false);
+      collect(TZ, true);
+      buckets.forEach((b, k) => {
+        if (!b.n) return;
+        const d = (k + 0.5) / LEVELS;
+        ctx.fillStyle = `rgba(56, 214, 240, ${0.1 + 0.75 * d * d})`;
+        ctx.beginPath();
+        for (let j = 0; j < b.n; j += 3) ctx.rect(b.xy[j], b.xy[j + 1], b.xy[j + 2], b.xy[j + 2]);
+        ctx.fill();
+      });
+      ctx.fillStyle = `rgba(240, 84, 39, ${0.55 + 0.45 * pulse})`;
+      ctx.fill(tzPath);
 
       // Pins (HTML labels follow the projected point)
       PINS.forEach((pin) => {
@@ -167,8 +202,10 @@ export default function Globe({ layout = 'hero' }) {
         el.style.transform = `translate(${p.x}px, ${p.y}px)`;
       });
 
+      raf = 0;
       if (!reduce && visible) raf = requestAnimationFrame(draw);
     }
+    const kick = () => { if (!raf && !reduce && visible) raf = requestAnimationFrame(draw); };
 
     resize();
     draw(performance.now());
@@ -178,15 +215,13 @@ export default function Globe({ layout = 'hero' }) {
     if (anchor) ro.observe(anchor);
     if (phoneAnchor) ro.observe(phoneAnchor);
     const io = new IntersectionObserver(([e]) => {
-      const was = visible;
       visible = e.isIntersecting && !document.hidden;
-      if (visible && !was && !reduce) raf = requestAnimationFrame(draw);
+      kick();
     });
     io.observe(canvas);
     const onVis = () => {
-      const was = visible;
       visible = !document.hidden;
-      if (visible && !was && !reduce) raf = requestAnimationFrame(draw);
+      kick();
     };
     document.addEventListener('visibilitychange', onVis);
 
