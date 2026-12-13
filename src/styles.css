@@ -435,3 +435,14 @@ a.proto-link:hover .proto-img img { transform: scale(1.03); }
   .book-card { padding: 24px 20px; border-radius: 20px; }
   .book-fields { grid-template-columns: 1fr; }
 }
+
+/* Phones: live blur over the animated globe has to be recomputed every frame,
+   which made the globe stutter. Use solid frosted colours there instead. */
+@media (max-width: 640px) {
+  .site-header { background: rgba(4, 9, 13, 0.94); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .btn-glass {
+    background: linear-gradient(180deg, rgba(74, 86, 94, 0.92), rgba(48, 58, 66, 0.92));
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .globe-canvas { transform: translateZ(0); }
+}
