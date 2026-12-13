@@ -64,5 +64,5 @@ An empty `url` shows "Link coming soon" on the card. A new prototype is one more
 ## Social previews
 
 Link previews (WhatsApp, LinkedIn, Facebook, X) use the Open Graph and Twitter tags in `index.html` and the image `public/og-image.jpg` (1200×630).
-Those apps need full URLs, so the tags use `VITE_SITE_URL` from `.env` (now `https://micepdev.com`). If the site lives at another address, change it there (or set `VITE_SITE_URL` in Netlify's environment variables), and update `public/robots.txt` and `public/sitemap.xml` too.
+Those apps need full URLs, so the tags use `VITE_SITE_URL` from `.env` (now `https://labs.micepdev.com`). If the site lives at another address, change it there (or set `VITE_SITE_URL` in Netlify's environment variables), and update `public/robots.txt` and `public/sitemap.xml` too.
 WhatsApp caches previews, so a link shared before the change can keep its old preview for a while.
