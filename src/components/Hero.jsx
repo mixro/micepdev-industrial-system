@@ -1,3 +1,4 @@
+import { prototypes } from '../data/prototypes.js';
 import { Link } from 'react-router-dom';
 import Globe from './Globe.jsx';
 import RotatingWord from './RotatingWord.jsx';
@@ -41,8 +42,8 @@ export default function Hero() {
 
       <aside className="hero-card" aria-label="Prototype summary">
         <div className="hero-card-top"><span>Prototypes</span><span className="live">● Live</span></div>
-        <div className="hero-card-big">8 digital twins</div>
-        <p>Power grids, water, rail, industry, hospitals and robotics. Each one opens in a browser.</p>
+        <div className="hero-card-big">{prototypes.length} digital twins</div>
+        <p>Power grids, water, rail, airports, seaports, industry, hospitals and robotics. Each one opens in a browser.</p>
       </aside>
     </section>
   );

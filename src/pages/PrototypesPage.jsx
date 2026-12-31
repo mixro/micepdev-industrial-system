@@ -5,7 +5,7 @@ import NextPage from '../components/NextPage.jsx';
 export default function PrototypesPage() {
   return (
     <>
-      <PageHeader eyebrow="Prototypes" title="Open a twin and try it." lead="Eight live digital twins. Each one runs in your browser on simulated data." />
+      <PageHeader eyebrow="Prototypes" title="Open a twin and try it." lead="Ten live digital twins. Each one runs in your browser on simulated data." />
       <Prototypes />
       <NextPage to="/universities-and-industry" label="Universities & industry" />
     </>
