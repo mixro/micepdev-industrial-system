@@ -6,7 +6,7 @@ import Prototypes from '../components/Prototypes.jsx';
 const overview = [
   { to: '/the-problem', n: '01', title: 'The problem', text: 'Why students and engineers rarely get to touch the systems they learn and run.' },
   { to: '/what-we-build', n: '02', title: 'What we build', text: 'One simulation engine, two products: a virtual lab and an industrial twin.' },
-  { to: '/prototypes', n: '03', title: 'Prototypes', text: 'Eight live digital twins: power, water, rail, industry, hospitals and robotics.' },
+  { to: '/prototypes', n: '03', title: 'Prototypes', text: 'Ten live digital twins: power, water, rail, airports, seaports, industry, hospitals and robotics.' },
   { to: '/universities-and-industry', n: '04', title: 'Universities & industry', text: 'Start a lab pilot or an industrial pilot built on your own system.' },
 ];
 
